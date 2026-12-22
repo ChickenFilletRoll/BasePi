@@ -17,7 +17,9 @@ jobs:
 
       - name: Download pi-gen
         run: |
-          git clone --branch arm64 https://github.com
+          gh repo clone RPi-Distro/pi-gen -- --branch arm64
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Add BasePi config and packages
         run: |
@@ -43,4 +45,3 @@ jobs:
         with:
           name: BasePi-Image
           path: pi-gen/deploy/BasePi-Chromebook.zip
-
