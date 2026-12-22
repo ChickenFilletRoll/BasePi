@@ -13,7 +13,7 @@ jobs:
       - name: Install build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y coreutils quilt parted qemu-user-static qemu-user-binfmt arch-test debootstrap zerofree zip dosfstools e2fsprogs libarchive-tools libcap2-bin grep rsync xz-utils file git curl bc gpg pigz xxd
+          sudo apt-get install -y coreutils quilt parted qemu-user-binfmt arch-test debootstrap zerofree zip dosfstools e2fsprogs libarchive-tools libcap2-bin grep rsync xz-utils file git curl bc gpg pigz xxd
 
       - name: Download pi-gen
         run: |
@@ -45,4 +45,3 @@ jobs:
         with:
           name: BasePi-Image
           path: pi-gen/deploy/BasePi-Chromebook.zip
-
