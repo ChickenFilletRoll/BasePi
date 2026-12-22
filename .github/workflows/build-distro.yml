@@ -30,6 +30,7 @@ jobs:
         run: |
           cp config pi-gen/config
           cp -r custom-stage pi-gen/stage-basepi
+          chmod +x pi-gen/stage-basepi/prerun.sh
           chmod +x pi-gen/stage-basepi/00-install-apps/01-run.sh
           echo 'STAGE_LIST="$STAGE_LIST stage-basepi"' >> pi-gen/config
 
