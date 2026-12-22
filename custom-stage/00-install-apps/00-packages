@@ -1,1 +1,2 @@
-neofetch htop python3-gpiozero python3-lgpio gpiod i2c-tools spi-tools htop usbutils pciutils nano curl wget unzip fastfetch vim git cowsay lolcat
+git python3-gpiozero python3-lgpio gpiod i2c-tools spi-tools htop usbutils pciutils nano curl wget unzip fastfetch
+
