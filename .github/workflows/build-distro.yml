@@ -1,0 +1,46 @@
+name: Build BasePi
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Grab repo files
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y coreutils quilt parted qemu-user-static debootstrap zerofree zip dosfstools e2fsprogs libarchive-tools libcap2-bin grep rsync xz-utils file git curl bc gpg pigz xxd
+
+      - name: Download pi-gen
+        run: |
+          git clone --branch arm64 https://github.com
+
+      - name: Add BasePi config and packages
+        run: |
+          cp config pi-gen/config
+          cp -r custom-stage pi-gen/stage-basepi
+          chmod +x pi-gen/stage-basepi/00-install-apps/01-run.sh
+          echo 'STAGE_LIST="$STAGE_LIST stage-basepi"' >> pi-gen/config
+
+      - name: Build BasePi image
+        run: |
+          cd pi-gen
+          sudo ./build.sh
+
+      - name: Pack .bin file for Chromebook
+        run: |
+          cd pi-gen/deploy
+          unzip *.zip
+          mv *.img BasePi.bin
+          zip BasePi-Chromebook.zip BasePi.bin
+
+      - name: Upload BasePi image
+        uses: actions/upload-artifact@v4
+        with:
+          name: BasePi-Image
+          path: pi-gen/deploy/BasePi-Chromebook.zip
+
