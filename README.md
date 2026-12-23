@@ -1,5 +1,9 @@
 # BasePi 🥧
 [![Build BasePi](https://github.com/ChickenFilletRoll/BasePi/actions/workflows/build-distro.yml/badge.svg)](https://github.com/ChickenFilletRoll/BasePi/actions/workflows/build-distro.yml)
+![GitHub Downloads](https://img.shields.io/github/downloads/ChickenFilletRoll/BasePi/total)
+![GitHub Release](https://img.shields.io/github/v/release/ChickenFilletRoll/BasePi)
+![GitHub Issues](https://img.shields.io/github/issues/ChickenFilletRoll/BasePi)
+![Static Badge](https://img.shields.io/badge/Hardware-Rpi_3-%2303b1fc?labelColor=%2303fc6b)
 
 **BasePi** is a minimal, bare-bones custom Linux distribution built specifically for the Raspberry Pi 3 [0.1.4]. Designed as a clean, lightweight foundation, it strips away unnecessary bloat so you can rapidly prototype, fork, and build your own specialized Raspberry Pi operating systems on top of it [0.1.4].
 
