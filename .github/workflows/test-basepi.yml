@@ -12,13 +12,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y qemu-system-arm p7zip-full mtools expect unzip
 
-      - name: Download BasePi Beta Release
+        - name: Download BasePi Beta Release
         run: |
-          gh release download BETA --repo ChickenFilletRoll/BasePi --pattern "BasePi-Chromebook.zip"
-          unzip BasePi-Chromebook.zip
-          mv BasePi.bin BasePi.img
+          gh release download BETA --repo ChickenFilletRoll/BasePi
+          ls -la
+          # Unzip if it was uploaded as a .zip, otherwise use .bin directly
+          if ls *.zip 1> /dev/null 2>&1; then
+            unzip *.zip
+          fi
+          mv *.bin BasePi.img
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
 
       - name: Extract kernel and Pi 3 DTB from image
         run: |
