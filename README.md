@@ -46,6 +46,8 @@ Want to fork this repository and turn BasePi into your own custom distro?
 * **Modify System Settings:** Update variables like `TARGET_HOSTNAME`, `TIMEZONE_DEFAULT`, or `STAGE_LIST` inside the root `config` file.
 
 ---
+## Further Info
 
+For further info about BasePi, check out our [wiki](https://github.com/ChickenFilletRoll/BasePi/wiki "BasePi Wiki")
 ## 📄 License
 This project is open-source and free to fork, modify, and distribute. Built using the official Raspberry Pi [pi-gen](https://github.com "Raspberry Pi pi-gen repository") build tool.
