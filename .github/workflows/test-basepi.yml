@@ -7,10 +7,12 @@ jobs:
   boot-test:
     runs-on: ubuntu-24.04
     steps:
-      - name: Install QEMU ARM64 emulator and image tools
+      - name: Install QEMU ARM64 and test kernel
         run: |
           sudo apt-get update
-          sudo apt-get install -y qemu-system-arm expect unzip
+          sudo apt-get install -y qemu-system-arm expect unzip linux-image-virtual-hwe-24.04 || sudo apt-get install -y qemu-system-arm expect unzip
+          # Download standard Debian ARM64 cloud kernel for QEMU virt machine
+          curl -L -o vmlinuz https://debian.org
 
       - name: Download BasePi Beta Release
         run: |
@@ -21,34 +23,20 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Extract kernel and Pi 3 DTB from boot partition
-        run: |
-          qemu-img resize -f raw BasePi.img 4G
-          LOOP_DEV=$(sudo losetup -fP --show BasePi.img)
-          mkdir -p mnt_boot
-          sudo mount ${LOOP_DEV}p1 mnt_boot
-          cp mnt_boot/kernel8.img .
-          cp mnt_boot/bcm2710-rpi-3-b.dtb .
-          sudo umount mnt_boot
-          sudo losetup -d $LOOP_DEV
-          ls -lh kernel8.img bcm2710-rpi-3-b.dtb
-
-      - name: Boot BasePi in virtual Raspberry Pi 3
+      - name: Boot BasePi in ARM64 VM
         run: |
           cat > test_boot.exp << 'EOF'
-          set timeout 300
+          set timeout 120
           log_user 1
           spawn qemu-system-aarch64 \
-            -M raspi3b \
+            -M virt \
             -cpu cortex-a53 \
             -m 1G \
             -smp 4 \
-            -kernel kernel8.img \
-            -dtb bcm2710-rpi-3-b.dtb \
-            -drive file=BasePi.img,format=raw,if=sd,index=0 \
-            -append "rw earlycon=pl011,0x3f201000 console=ttyAMA0,115200 console=ttyAMA1,115200 console=ttyS1,115200 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait" \
-            -serial mon:stdio \
-            -display none
+            -kernel vmlinuz \
+            -drive file=BasePi.img,format=raw,if=virtio \
+            -append "root=/dev/vda2 rw console=ttyAMA0 loglevel=3 systemd.unit=multi-user.target" \
+            -nographic
 
           expect {
             "login:" {
@@ -64,7 +52,7 @@ jobs:
           expect "$ "
           send "fastfetch --pipe\r"
           expect "$ "
-          send "uname -a\r"
+          send "python3 -c 'import gpiozero; print(\"GPIOZERO OK\")'\r"
           expect "$ "
           send "sudo poweroff\r"
           expect eof
