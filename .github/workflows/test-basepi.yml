@@ -10,7 +10,7 @@ jobs:
       - name: Install QEMU ARM64 emulator and image tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y qemu-system-arm p7zip-full mtools expect unzip
+          sudo apt-get install -y qemu-system-arm expect unzip
 
       - name: Download BasePi Beta Release
         run: |
@@ -21,28 +21,30 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Extract kernel and Pi 3 DTB from image
+      - name: Extract kernel and Pi 3 DTB from boot partition
         run: |
-          # Resize image to nearest power of 2 (required by QEMU SD card emulation)
           qemu-img resize -f raw BasePi.img 4G
-          # Extract boot partition files using 7z
-          7z x BasePi.img -oboot_files -y || true
-          ls -la boot_files/
+          LOOP_DEV=$(sudo losetup -fP --show BasePi.img)
+          mkdir -p mnt_boot
+          sudo mount ${LOOP_DEV}p1 mnt_boot
+          cp mnt_boot/kernel8.img .
+          cp mnt_boot/bcm2710-rpi-3-b.dtb .
+          sudo umount mnt_boot
+          sudo losetup -d $LOOP_DEV
+          ls -lh kernel8.img bcm2710-rpi-3-b.dtb
 
       - name: Boot BasePi in virtual Raspberry Pi 3
         run: |
-          KERNEL=$(find boot_files -name "kernel8.img" | head -n 1)
-          DTB=$(find boot_files -name "bcm2710-rpi-3-b.dtb" | head -n 1)
-
-          cat > test_boot.exp << EOF
+          cat > test_boot.exp << 'EOF'
           set timeout 180
           spawn qemu-system-aarch64 \
             -M raspi3b \
             -cpu cortex-a53 \
             -m 1G \
-            -kernel $KERNEL \
-            -dtb $DTB \
-            -drive file=BasePi.img,format=raw,if=sd \
+            -smp 4 \
+            -kernel kernel8.img \
+            -dtb bcm2710-rpi-3-b.dtb \
+            -drive file=BasePi.img,format=raw,if=sd,index=0 \
             -append "rw earlyprintk loglevel=8 console=ttyAMA0,115200 dwc_otg.lpm_enable=0 root=/dev/mmcblk0p2 rootdelay=1" \
             -nographic
 
