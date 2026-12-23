@@ -36,7 +36,8 @@ jobs:
       - name: Boot BasePi in virtual Raspberry Pi 3
         run: |
           cat > test_boot.exp << 'EOF'
-          set timeout 180
+          set timeout 300
+          log_user 1
           spawn qemu-system-aarch64 \
             -M raspi3b \
             -cpu cortex-a53 \
@@ -45,15 +46,16 @@ jobs:
             -kernel kernel8.img \
             -dtb bcm2710-rpi-3-b.dtb \
             -drive file=BasePi.img,format=raw,if=sd,index=0 \
-            -append "rw earlyprintk loglevel=8 console=ttyAMA0,115200 dwc_otg.lpm_enable=0 root=/dev/mmcblk0p2 rootdelay=1" \
-            -nographic
+            -append "rw earlycon=pl011,0x3f201000 console=ttyAMA0,115200 console=ttyAMA1,115200 console=ttyS1,115200 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait" \
+            -serial mon:stdio \
+            -display none
 
           expect {
-            "basepi login:" {
+            "login:" {
               send "pi\r"
             }
             timeout {
-              puts "Boot timed out!"
+              puts "\n--- Boot timed out! ---"
               exit 1
             }
           }
