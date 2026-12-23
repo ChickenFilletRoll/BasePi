@@ -15,12 +15,9 @@ jobs:
       - name: Download BasePi Beta Release
         run: |
           gh release download BETA --repo ChickenFilletRoll/BasePi
-          ls -la
-          # Unzip if it was uploaded as a .zip, otherwise use .bin directly
-          if ls *.zip 1> /dev/null 2>&1; then
-            unzip *.zip
-          fi
-          mv *.bin BasePi.img
+          unzip -o BasePi-Image.zip
+          unzip -o BasePi-Chromebook.zip
+          mv BasePi.bin BasePi.img
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
