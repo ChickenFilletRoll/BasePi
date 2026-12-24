@@ -29,6 +29,7 @@ jobs:
       - name: Add BasePi config and packages
         run: |
           cp config pi-gen/config
+          rm -f pi-gen/stage2/EXPORT_IMAGE
           cp -r custom-stage pi-gen/stage-basepi
           chmod +x pi-gen/stage-basepi/prerun.sh
           chmod +x pi-gen/stage-basepi/00-install-apps/01-run.sh
@@ -76,4 +77,3 @@ jobs:
         with:
           name: BasePi-Image
           path: pi-gen/deploy/BasePi-Chromebook.zip
-
