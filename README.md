@@ -12,7 +12,7 @@
 ## ✨ Features
 * **Ultra-Minimal Footprint:** Includes only essential base system stages (`stage0`–`stage2`)—no desktop bloatware, no pre-installed games, and no unnecessary background services [0.1.4].
 * **Headless Ready:** SSH is enabled out of the box (`basepi.local`) for instant remote access [0.1.4].
-* **Ready-to-Flash Image:** Pre-compiled and ready to download directly from the [Releases page](https://github.com/ChickenFilletRoll/BasePi/releases/tag/BETA "BasePi Beta V0.1 Release") [0.1.4].
+* **Ready-to-Flash Image:** Pre-compiled and ready to download directly from the [Releases page](https://github.com/ChickenFilletRoll/BasePi/releases "RELEASES")[0.1.4].
 * **Modular Architecture:** Easily extendable via custom `pi-gen` stages to add packages, dotfiles, and startup scripts.
 
 ---
@@ -29,7 +29,7 @@
 
 ## 💾 Download & Flash
 
-1. Head over to the [BasePi Releases page](https://github.com/ChickenFilletRoll/BasePi/releases/tag/BETA "BasePi Beta V0.1 Release") and download **`BasePi-Chromebook.zip`** [0.1.4].
+1. Head over to the [BasePi Releases page](https://github.com/ChickenFilletRoll/BasePi/releases "RELEASES") and download **`BasePi-Chromebook.zip`** [0.1.4].
 2. Extract the archive to get the **`BasePi.bin`** disk image [0.1.4].
 
 ### On ChromeOS (No Linux Required)
